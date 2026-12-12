@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Paiement — AMARA</title>
+  <meta name="theme-color" content="#161616" />
+  <link rel="stylesheet" href="./assets/styles.css?v=22" />
+  <style>
+    body { background: var(--bg); margin: 0; }
+    .retour { max-width: 460px; margin: 0 auto; padding: 56px 20px; text-align: center; }
+    .retour .glyphe { width: 58px; height: 58px; border-radius: 50%; background: var(--primary-soft); color: var(--primary-ink); display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; font-size: 28px; }
+    .retour h1 { font-size: 21px; margin: 0 0 10px; }
+    .retour p { color: var(--muted); font-size: 15px; line-height: 1.6; }
+    .retour a.btn { display: inline-block; margin-top: 18px; padding: 14px 26px; border-radius: 12px; background: #161616; color: #fff; text-decoration: none; font-weight: 700; font-size: 16px; }
+    .retour small { display: block; margin-top: 18px; color: var(--faint); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main class="retour">
+    <div class="glyphe">✓</div>
+    <h1 id="titre">Paiement terminé</h1>
+    <p id="texte">Retournez dans AMARA : votre paiement est vérifié et votre abonnement prolongé automatiquement.</p>
+    <a class="btn" id="revenirdans" href="amara://">Revenir dans AMARA</a>
+    <small>Si AMARA ne s'ouvre pas, lancez-le simplement depuis votre bureau : il vérifie le paiement au démarrage.</small>
+  </main>
+  <script>
+    (function () {
+      var id = new URLSearchParams(location.search).get('paiement') || '';
+      var valide = /^[0-9a-f-]{36}$/i.test(id);
+      var lien = valide ? 'amara://paiement?id=' + id : 'amara://';
+      document.getElementById('revenirdans').href = lien;
+      if (!valide) {
+        document.getElementById('titre').textContent = 'Retour à AMARA';
+        document.getElementById('texte').textContent = 'Revenez dans l\u2019application AMARA pour continuer.';
+        return;
+      }
+      setTimeout(function () { location.href = lien; }, 1200);
+    })();
+  </script>
+</body>
+</html>
